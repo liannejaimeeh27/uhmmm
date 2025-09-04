@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry na baby ko</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffcccc 0%, #ccffcc 100%); /* Pink to Green gradient */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            animation: float 6s infinite ease-in-out;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); }
+            50% { transform: translateY(-100vh) rotate(180deg); }
+        }
+        .dino {https://uploads.onecompiler.io/43vq32k9j/43vq6sgrt/cute-dinosaur-vector_1119897-455.jpg
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        .dino.sad { https://uploads.onecompiler.io/43vq32k9j/43vq6sgrt/vector-cartoon-illustration-cute-dinosaur-sad_194552-374.jpg
+            animation: shake 0.5s infinite;
+        }
+        @keyframes shake {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+            75% { transform: rotate(-5deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .typing {
+            font-size: 1.5rem;
+            color: #333;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .blink-caret {
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .fade-in {
+            animation: fadeIn 2s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .letter-section {
+            background: linear-gradient(135deg, #ffcccc 0%, #ccffcc 100%);
+            color: #333;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center text-white">
+    <div class="floating-hearts">
+        <div class="heart" style="left: 10%; animation-delay: 0s; color: pink;">💖</div>
+        <div class="heart" style="left: 20%; animation-delay: 1s; color: green;">🌿</div>
+        <div class="heart" style="left: 30%; animation-delay: 2s; color: pink;">💕</div>
+        <div class="heart" style="left: 40%; animation-delay: 3s; color: green;">🌱</div>
+        <div class="heart" style="left: 50%; animation-delay: 4s; color: pink;">💝</div>
+        <div class="heart" style="left: 60%; animation-delay: 5s; color: green;">🍃</div>
+        <div class="heart" style="left: 70%; animation-delay: 6s; color: pink;">💖</div>
+        <div class="heart" style="left: 80%; animation-delay: 7s; color: green;">🌿</div>
+
+        <div class="heart" style="left: 90%; animation-delay: 8s; color: pink;">💕</div>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6">
+        <header class="text-center mb-8 fade-in">
+           <img src="https://uploads.onecompiler.io/43vq32k9j/43vq2cmzf/OIP.webp" 
+  class="mx-auto block"
+  alt="Apology image"
+/>
+            <h1 class="text-4xl font-bold mb-2" style="color: pink;">Sorry baby T_T</h1>
+            <p class="text-lg opacity-90" style="color: green;">Bati na tayo...</p>
+        </header>
+
+        <div id="first-page" class="text-center fade-in">
+            <div id="dino-container">
+                <img id="dino-img" class="dino" src="https://uploads.onecompiler.io/43vq32k9j/43vq6sgrt/cute-dinosaur-vector_1119897-455.jpg" alt="Smiling cute cartoon dinosaur with big sparkling eyes, rosy cheeks, and a wide happy grin, animated with gentle waving tail and bouncing motion in a friendly pink forest setting with green leaves" />
+            </div>
+            <div class="bg-white bg-opacity-20 p-8 rounded-lg shadow-xl">
+                <p class="typing" style="color: pink;">Sorry, can you forgive me?</p>
+                <div class="mt-6">
+                    <button id="yes-btn" class="bg-green-600 hover:bg-green-700 text-white py-2 px-6 rounded-lg shadow-md transition duration-300" onclick="chooseYes()">Yes</button>
+                    <button id="no-btn" class="bg-pink-600 hover:bg-pink-700 text-white py-2 px-6 rounded-lg shadow-md transition duration-300 ml-4" onclick="chooseNo()">No</button>
+                </div>
+            </div>
+        </div>
+
+        <main id="second-page" class="letter-section text-center fade-in p-8 rounded-lg shadow-xl mt-8 hidden">
+            <p class="typing" id="apology-letter"></p>
+            <span id="letter-cursor" class="blink-caret">|</span>
+        </main>
+    </div>
+
+    <script>
+        let isNoChosen = false;
+        let dinoImg = document.getElementById('dino-img');
+
+        function chooseNo() {
+            isNoChosen = true;
+            dinoImg.src = "https://uploads.onecompiler.io/43vq32k9j/43vq6sgrt/vector-cartoon-illustration-cute-dinosaur-sad_194552-374.jpg";
+            dinoImg.alt = "https://uploads.onecompiler.io/43vq32k9j/43vq6sgrt/vector-cartoon-illustration-cute-dinosaur-sad_194552-374.jpg";
+            dinoImg.classList.add('sad');
+        }
+
+        function chooseYes() {
+            isNoChosen = false;
+            const firstPage = document.getElementById('first-page');
+            const secondPage = document.getElementById('second-page');
+            firstPage.classList.add('hidden');
+            secondPage.classList.remove('hidden');
+
+            const letter = `Hi baby !!\n\nI just wanna say sorry sa inasal ko kagabi. Nag-burst out lang lahat ng naramdaman ko na nahirapan ako sabihin. Honestly, I don't know why I got a bit jealous kaya I wasn’t able to communicate it properly kasi kahit ako 'di ko alam. Sabi mo kasi 'di mo na kakausapin unless kailangan tapos ganun makikita ko. Super daming pumasok sa isip ko nun haha, kaya parang sabog lahat ng lumabas, tapos hindi ko na-explain well what I really meant. I know it’s unfair na you felt confused sa inasal ko kagabi and kanina. I’m really sorry :< Hindi ko ma-explain kung ano nangyari sakin kagabi, pero promise, hindi ako galit sayo. \n\nSorry if I hurt you. Please don’t give up on me. T_T\nI love you 😘`;
+            const letterElement = document.getElementById('apology-letter');
+            const cursorElement = document.getElementById('letter-cursor');
+            let index = 0;
+
+            function typeLetter() {
+                if (index < letter.length) {
+                    if (letter.charAt(index) === '\n') {
+                        letterElement.innerHTML += '<br>';
+                    } else {
+                        letterElement.innerHTML += letter.charAt(index);
+                    }
+                    index++;
+                    setTimeout(typeLetter, 50);
+                } else {
+                    cursorElement.style.display = 'none';
+                }
+            }
+
+            typeLetter();
+        }
+    </script>
+</body>
+</html>
+</content>
+</create_file>
